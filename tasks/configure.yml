@@ -33,8 +33,17 @@
   ansible.builtin.meta: flush_handlers
 
 - name: Ensure predefined users exist
+  ansible.builtin.command: "headscale users list -o json"
+  register: user_status_raw
+
+- name: Define a list of the existing users
+  ansible.builtin.set_fact:
+    user_status: "{{ user_status_raw.stdout | from_json | community.general.json_query('[].name') }} "
+
+- name: Ensure predefined users exist
   ansible.builtin.command:
-    cmd: 'headscale users create {{ item }}'
+    cmd: 'headscale users create {{ item.username }} -d {{ item.display_name }} -e {{ item.email }}'
   loop: '{{ headscale_users }}'
+  when: item.username is not in user_status
   register: user_created
   changed_when: '"User created" in user_created.stdout'

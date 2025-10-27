@@ -20,6 +20,9 @@ headscale_directories:
 headscale_config: {}
 headscale_config_template: ''
 headscale_acl_file: ''
+# Example of the headscale_users variable content
+# headscale_users:
+#   - { username: 'example_user', display_name: "Example User", email: "email@example.com" }
 headscale_users: []
 headscale_enable_routes: []
 headscale_exit_nodes: []
