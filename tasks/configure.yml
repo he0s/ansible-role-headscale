@@ -1,6 +1,6 @@
 ---
 - name: Copy configuration file
-  when: headscale_config
+  when: headscale_config is defined
   ansible.builtin.copy:
     content: '{{ headscale_config | to_yaml }}'
     dest: '{{ headscale_config_dir }}/config.yaml'
@@ -10,9 +10,9 @@
   notify: restart headscale
 
 - name: Copy configuration file template
-  when: headscale_config_template
-  ansible.builtin.template:
-    src: '{{ headscale_config_template }}'
+  when: headscale_config_template is defined
+  ansible.builtin.copy:
+    content: '{{ headscale_config_template }}'
     dest: '{{ headscale_config_dir }}/config.yaml'
     owner: '{{ headscale_user_uid }}'
     group: '{{ headscale_user_gid }}'
@@ -20,9 +20,9 @@
   notify: restart headscale
 
 - name: Copy ACL policies file
-  when: headscale_acl_file
+  when: headscale_acl_file is defined
   ansible.builtin.copy:
-    src: '{{ headscale_acl_file }}'
+    content: '{{ headscale_acl_file }}'
     dest: '{{ headscale_config_dir }}/acl.hujson'
     owner: '{{ headscale_user_uid }}'
     group: '{{ headscale_user_gid }}'
